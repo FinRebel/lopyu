@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lopyuu 💗</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffd6e5;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transform:translateY(3vh);
+  transition:opacity .6s, transform .6s;
+  padding:0 5%;
+  max-width: 95vw;
+  box-sizing: border-box;
+}
+
+.container.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h1{
+  color:#ff2d6d;
+  font-size:5vw;
+  text-align:center;
+  line-height:1.2;
+}
+
+button{
+  border:none;
+  padding:3vw 6vw;
+  border-radius:50vw;
+  font-size:4vw;
+  cursor:pointer;
+  margin:2vw;
+  transition:.2s;
+}
+
+button:active{transform:scale(.9)}
+
+.yes{
+  background:#ff2d6d;
+  color:white;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+.no{background:#ddd; position:absolute;}
+
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{bottom:-10%; opacity:1}
+  to{bottom:100%; opacity:0}
+}
+
+#page2,#page3,#page4,#page5{display:none;color:#ff2d6d}
+
+#typing{max-width:90vw; line-height:1.6; min-height:10vh;}
+
+#next3{display:none}
+
+.progress{
+  width:90%;
+  height:4vw;
+  background:#fff;
+  border-radius:10vw;
+  overflow:hidden;
+  margin-top:2vw;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:#ff2d6d;
+}
+
+.confetti{
+  position:absolute;
+  font-size:5vw;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  from{top:-10%}
+  to{top:100%}
+}
+
+/* NOTIF */
+#notif{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:#ff2d6d;
+  color:white;
+  padding:5vw;
+  border-radius:20vw;
+  font-size:4vw;
+  z-index:999;
+  transition:.3s;
+  text-align:center;
+  transform-origin:center;
+}
+
+/* SHAKE */
+body.shake{
+  animation:shake .3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-3vw)}
+  50%{transform:translateX(3vw)}
+  75%{transform:translateX(-3vw)}
+  100%{transform:translateX(0)}
+}
+
+/* LOADING */
+#loading{
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.9);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-size:6vw;
+  color:#ff2d6d;
+  font-weight:bold;
+  display:none;
+  z-index:1000;
+  width:100%;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div id="notif">😤 EH… GA BOLEH NOLAK YA</div>
+
+<div id="loading">
+Loading...
+<div style="width:90%; height:5vw; background:#fff; border-radius:10vw; overflow:hidden; margin-top:2vw; position:relative;">
+<div id="loadbar" style="width:0%; height:100%; background:linear-gradient(90deg, #ff2d6d, #ff79c6);"></div>
+<div id="loademoji" style="position:absolute; left:0; top:-2vw; font-size:5vw;">💗</div>
+</div>
+</div>
+
+<audio id="click">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_38c1c89d5a.mp3">
+</audio>
+<audio id="bgmusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c1bb7c3f3.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+<h1>Gw suka sama lu <br>Mau ga jadi pacar gw? 💖</h1>
+<button class="yes" id="yes1">Iya gw juga<br> suka sama lu</button>
+<button class="no" id="no1">Ga mau</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="page2">
+<h1>Asik diterima</h1>
+<p>beneran lu juga suka sama gw?</p>
+<button class="yes" id="yes2">bener lah</button>
+<button class="no" id="no2">kaga cuma ngehargain</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container" id="page3">
+<h1>For You 💌</h1>
+<p id="typing"></p>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+<button class="yes" id="next3" onclick="toPage4()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container" id="page4">
+<h1>Yakin lu mau sama gw walau pun gw mokondo ? </h1>
+<button class="yes" id="yes4">gapapa yg penting<br>sama cinta lu ke gw</button>
+<button class="no" id="no4">ga mau lah</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="container" id="page5">
+<h1>yeyy</h1>
+<p>Mulai hari ini kita resmi pacaran</p>
+<p>No debat.</p>
+</div>
+
+<script>
+const click=document.getElementById("click");
+const bgmusic=document.getElementById("bgmusic");
+
+function showPage(p){p.style.display="flex"; setTimeout(()=>p.classList.add("show"),10);}
+
+// Fungsi NO awal di bawah YES
+function initNoBelowYes(noBtn, yesBtn){
+  requestAnimationFrame(()=>{
+    const rect = yesBtn.getBoundingClientRect();
+    noBtn.style.left = rect.left + "px";
+    noBtn.style.top = rect.bottom + 10 + "px";
+  });
+}
+
+// Fungsi kabur tapi cek area aman (tidak nutupin tombol YES atau container)
+function moveNoSafe(noBtn, yesBtn){
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const btnW = noBtn.offsetWidth;
+  const btnH = noBtn.offsetHeight;
+  const yesRect = yesBtn.getBoundingClientRect();
+  
+  let left, top, attempts=0;
+  do {
+    left = Math.random()*(vw - btnW);
+    top = Math.random()*(vh - btnH);
+    attempts++;
+    if(attempts>50) break;
+  } while (
+    (left + btnW > yesRect.left && left < yesRect.right &&
+     top + btnH > yesRect.top && top < yesRect.bottom)
+  );
+  noBtn.style.left = left + "px";
+  noBtn.style.top = top + "px";
+}
+
+// Setup PAGE 1
+const yes1=document.getElementById("yes1");
+const no1=document.getElementById("no1");
+initNoBelowYes(no1, yes1);
+no1.onmouseover = () => moveNoSafe(no1, yes1);
+
+// Setup PAGE 2
+const yes2=document.getElementById("yes2");
+const no2=document.getElementById("no2");
+initNoBelowYes(no2, yes2);
+no2.onmouseover = () => moveNoSafe(no2, yes2);
+
+// Setup PAGE 4
+const yes4=document.getElementById("yes4");
+const no4=document.getElementById("no4");
+initNoBelowYes(no4, yes4);
+no4.onmouseover = () => moveNoSafe(no4, yes4);
+
+// YES PAGE 1
+yes1.onclick=()=>{
+  click.play();
+  bgmusic.play();
+  document.getElementById("page1").style.display="none";
+  showPage(document.getElementById("page2"));
+}
+
+// YES PAGE 2
+yes2.onclick=()=>{
+  click.play();
+  document.getElementById("page2").style.display="none";
+  showPage(document.getElementById("page3"));
+  startTyping();
+}
+
+// PAGE 3 TYPING
+const text=`Don’t wait for the perfect moment, take the moment and make it perfect.`;
+let i=0;
+function startTyping(){
+  const el=document.getElementById("typing");
+  const total=text.length;
+  el.innerHTML="";
+  document.getElementById("bar").style.width="0%";
+  i=0;
+  const interval=setInterval(()=>{
+    if(i<total){
+      el.innerHTML+=text.charAt(i);
+      document.getElementById("bar").style.width=(i/total*100)+"%";
+      i++;
+    }else{
+      clearInterval(interval);
+      document.getElementById("next3").style.display="block";
+    }
+  },40);
+}
+
+// PAGE 3 → PAGE 4
+function toPage4(){
+  click.play();
+  document.getElementById("page3").style.display="none";
+  showPage(document.getElementById("page4"));
+}
+
+// PAGE 4 YES → loading bar + emoji
+yes4.onclick = () => {
+  click.play();
+  const load = document.getElementById("loading");
+  const loadbar = document.getElementById("loadbar");
+  const loademoji = document.getElementById("loademoji");
+
+  load.style.display = "flex";
+  loadbar.style.width = "0%";
+  loademoji.style.left = "0%";
+
+  let width = 0;
+  const interval = setInterval(() => {
+      width += 2;
+      loadbar.style.width = width + "%";
+      loademoji.style.left = width + "%";
+      loademoji.style.transform = `translateY(${Math.sin(width/10)*8}px)`;
+
+      if (width >= 100) {
+          clearInterval(interval);
+          load.style.display = "none";
+          document.getElementById("page4").style.display = "none";
+          showPage(document.getElementById("page5"));
+          confetti();
+      }
+  }, 40);
+}
+
+// NO NOTIF RANDOM
+function tolak(){
+  const pesan=[
+    "😤 Ga boleh nolak!",
+    "HEH 😠 YES aja!",
+    "Pilihan kamu cuma YES 💗",
+    "No itu ilusi.",
+    "Coba lagi… tapi tetep YES 🥹",
+    "EH EH EH 😡",
+    "Udah ya. YES.",
+    "Ga bisa nolak orang baik 😌",
+    "System error: NO not found",
+    "YES sekarang juga."
+  ];
+  const random = pesan[Math.floor(Math.random()*pesan.length)];
+  const n=document.getElementById("notif");
+  n.innerHTML=random;
+  n.style.transform="translate(-50%,-50%) scale(1)";
+  document.body.classList.add("shake");
+  setTimeout(()=>{
+    n.style.transform="translate(-50%,-50%) scale(0)";
+    document.body.classList.remove("shake");
+  },1200);
+}
+
+// HATI TERBANG
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  const vw = window.innerWidth;
+  const size = Math.random()*32+16; // px
+  h.style.fontSize = size + "px";
+  h.style.left = Math.random()*(vw-size) + "px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+// CONFETTI
+function confetti(){
+  setInterval(()=>{
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML="🎉";
+    const vw = window.innerWidth;
+    const size = Math.random()*32+16;
+    c.style.fontSize = size + "px";
+    c.style.left = Math.random()*(vw-size) + "px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  },200);
+}
+
+// Init
+showPage(document.getElementById("page1"));
+</script>
+</body>
+</html>
